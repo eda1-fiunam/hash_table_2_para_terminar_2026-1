@@ -1,9 +1,50 @@
+/* Copyright (C)
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ *
+ * 2025 - francisco dot rodriguez at ingenieria dot unam dot edu
+ */
+
+
 // Versión para tipos compuestos.
 
 #include <array>
 #include <string>
 #include <optional>
 #include <iostream>
+
+// Función hash genérica (no hacerle caso):
+template<typename KeyType>
+size_t hash_fn( const KeyType& key, size_t m )
+{
+   return std::hash<KeyType>{}( key ) % m;
+}
+
+// Función hash para enteros:
+template<>
+size_t hash_fn<int>( const int& key, size_t m )
+{
+   return key % m;
+}
+
+// Función hash para cadenas:
+template<>
+size_t hash_fn<std::string>( const std::string& key, size_t m )
+{
+   // terminar
+}
 
 
 enum eSlotStatus{ FREE, OCCUPIED, DELETED };
@@ -27,11 +68,6 @@ class HashTable
 
       // es el número actual de elementos en la tabla:
       size_t m_len{0};
-
-      int hash_fn( const KeyType& key ) const
-      {
-         return key % m_table.size();
-      }
 
       // esta función privada la vamos a necesitar tanto para la búsqueda como para la
       // eliminación de elementos. Devuelve la posición en la tabla hash del elemento
@@ -115,9 +151,9 @@ int main()
     std::cout << "Searching for 303:\n";
     if( result.has_value() )
     {
-       std::cout << "       ID: " << result.value().id << "\n";
-       std::cout << "     Name: " << result.value().name << "\n";
-       std::cout << "   Salary: " << result.value().salary << "\n";
+       std::cout << "      ID: " << result.value().id << "\n";
+       std::cout << "    Name: " << result.value().name << "\n";
+       std::cout << "  Salary: " << result.value().salary << "\n";
     }
     else
     {
